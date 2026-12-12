@@ -1,0 +1,352 @@
+/* E: TeamBoard 样式 —— 只使用 PRD 公共选择器，不改 HTML/JS。 */
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --border: #dde3ee;
+  --text: #1f2733;
+  --muted: #6b7688;
+  --accent: #2f6feb;
+  --accent-dark: #2257c4;
+  --danger: #d64545;
+  --todo: #8a94a6;
+  --doing: #2f6feb;
+  --done: #2f9e5b;
+  --radius: 10px;
+  --shadow: 0 1px 2px rgba(31, 39, 51, 0.06), 0 4px 12px rgba(31, 39, 51, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px clamp(16px, 4vw, 40px) 48px;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+h1 {
+  margin: 0 0 20px;
+  font-size: 26px;
+  letter-spacing: 0.02em;
+}
+
+h1::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin-top: 8px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+/* ---------- 新建任务表单 ---------- */
+#task-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  max-width: 720px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+#task-form label {
+  flex-basis: 100%;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+#task-title {
+  flex: 1 1 240px;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+  color: inherit;
+  background: #fbfcfe;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+#task-title:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(47, 111, 235, 0.18);
+}
+
+#task-form button {
+  padding: 9px 20px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.05s;
+}
+
+#task-form button:hover:not(:disabled) {
+  background: var(--accent-dark);
+}
+
+#task-form button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+#task-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- 消息区 ---------- */
+#message {
+  min-height: 1.55em;
+  max-width: 720px;
+  margin: 0 0 20px;
+  padding: 0 2px;
+  font-size: 14px;
+  color: var(--done);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#message:empty {
+  display: none;
+}
+
+#message.message-error {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+#message[role="status"]:not(:empty)::before {
+  content: "•";
+  margin-right: 6px;
+}
+
+/* ---------- 看板加载错误（独立于公共 #message） ---------- */
+#board-error {
+  max-width: 720px;
+  margin: -12px 0 20px;
+  padding: 10px 12px;
+  border: 1px solid #f0c4c4;
+  border-radius: 8px;
+  background: #fff5f5;
+  color: var(--danger);
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+#board-error:empty {
+  display: none;
+}
+
+/* ---------- 看板三列 ---------- */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.board > section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 220px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.board > section > h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.board > section > h2::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--todo);
+}
+
+.board > section:nth-child(2) > h2::before {
+  background: var(--doing);
+}
+
+.board > section:nth-child(3) > h2::before {
+  background: var(--done);
+}
+
+/* 列容器即任务列表 */
+.board > section > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 60px;
+}
+
+/* ---------- 任务卡 ---------- */
+.task-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--todo);
+  border-radius: 8px;
+  background: #fbfcfe;
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+
+.task-card:hover {
+  box-shadow: var(--shadow);
+}
+
+#doing .task-card {
+  border-left-color: var(--doing);
+}
+
+#done .task-card {
+  border-left-color: var(--done);
+}
+
+#done .task-card .task-title {
+  color: var(--muted);
+  text-decoration: line-through;
+  text-decoration-color: rgba(107, 118, 136, 0.5);
+}
+
+.task-title {
+  margin: 0;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.task-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.task-status {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.task-status:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.task-status:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.task-delete {
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  border: 1px solid #f0c4c4;
+  border-radius: 6px;
+  background: #fff5f5;
+  color: var(--danger);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.task-delete:hover:not(:disabled) {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+}
+
+.task-delete:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* ---------- 空状态 ---------- */
+.board-empty {
+  margin: 0;
+  padding: 18px 12px;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 900px) {
+  .board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .board > section:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 16px 12px 32px;
+  }
+
+  .board {
+    grid-template-columns: 1fr;
+  }
+
+  .board > section:nth-child(3) {
+    grid-column: auto;
+  }
+
+  #task-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* 纵向排列时 flex 主轴变为高度，需显式重置，避免输入框被拉高 */
+  #task-title {
+    flex: 0 0 auto;
+  }
+
+  #task-form button {
+    width: 100%;
+  }
+}
